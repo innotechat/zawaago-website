@@ -1,188 +1,141 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowRight, Building2 } from 'lucide-react';
 import { industries } from '@/data';
-import { Filter, TrendingUp, ArrowRight, Users, Target, Cpu, Building, ShoppingBag, Heart, DollarSign } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 const AllIndustries = () => {
-  const [activeIndustry, setActiveIndustry] = useState<string | null>(null);
-
-  const getIndustryIcon = (name: string) => {
-    const icons: { [key: string]: React.ReactNode } = {
-      'Technology': <Cpu className="w-8 h-8" />,
-      'Manufacturing': <Building className="w-8 h-8" />,
-      'Retail': <ShoppingBag className="w-8 h-8" />,
-      'Healthcare': <Heart className="w-8 h-8" />,
-      'Financial Services': <DollarSign className="w-8 h-8" />
-    };
-    return icons[name] || <Target className="w-8 h-8" />;
-  };
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
-    <section id="industries" className="py-20 lg:py-32 bg-secondary/20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Industry <span className="text-transparent bg-clip-text bg-gradient-to-r from-zawaago-blue to-zawaago-purple">Specializations</span>
-          </h2>
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Tailored solutions that address unique challenges and opportunities in your specific industry.
+    <section
+      id="industries"
+      className="py-16 lg:py-24 border-b border-[var(--border)] bg-[var(--secondary)]/40"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-12">
+          <p className="text-xs font-medium tracking-wide text-[var(--primary)] mb-2">
+            Industry Practices
           </p>
-        </motion.div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+            Tailored transformation mandates by vertical
+          </h2>
+        </div>
 
-        {/* Featured Industries */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-16">
-          {industries.slice(0, 4).map((industry, index) => (
-            <motion.div
+        <div className="grid lg:grid-cols-2 gap-7 mb-16">
+          {industries.map((industry, index) => (
+            <article
               key={industry.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              viewport={{ once: true }}
+              id={industry.id}
+              className={`rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col justify-between ${
+                index === industries.length - 1 && industries.length % 2 === 1
+                  ? 'lg:col-span-2'
+                  : ''
+              }`}
             >
-              <div 
-                className="overflow-hidden group cursor-pointer hover:shadow-2xl transition-all duration-300"
-                onClick={() => setActiveIndustry(activeIndustry === industry.id ? null : industry.id)}
+              <div
+                className={
+                  index === industries.length - 1 && industries.length % 2 === 1
+                    ? 'grid lg:grid-cols-12'
+                    : ''
+                }
               >
-                <Card className="h-full">
-                <div className="h-48 bg-gradient-to-br from-zawaago-blue/10 to-zawaago-purple/10 flex items-center justify-center relative">
-                  <img
-                    src={industry.image}
-                    alt={industry.name}
-                    className="absolute inset-0 w-full h-full object-cover"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.style.display = 'none';
-                      target.parentElement!.classList.add('fallback-bg');
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-br from-zawaago-blue/20 to-zawaago-purple/20 z-10" />
-                  <div className="relative z-20 hidden">
-                    <div className="w-20 h-20 bg-gradient-to-r from-zawaago-blue to-zawaago-purple rounded-3xl flex items-center justify-center">
-                      <div className="text-white">
-                        {getIndustryIcon(industry.name)}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-2xl font-bold">{industry.name}</h3>
-                    <TrendingUp className="w-5 h-5 text-zawaago-blue" />
-                  </div>
-
-                  <p className="text-muted-foreground mb-6">{industry.description}</p>
-
-                  {/* Services */}
-                  <div className="mb-6">
-                    <h4 className="font-semibold mb-3">Our Services</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {industry.services.slice(0, 3).map((service, idx) => (
-                        <span
-                          key={idx}
-                          className="text-xs px-3 py-1 bg-zawaago-blue/10 text-zawaago-blue rounded-full"
-                        >
-                          {service}
-                        </span>
-                      ))}
-                      {industry.services.length > 3 && (
-                        <span className="text-xs px-3 py-1 bg-muted text-muted-foreground rounded-full">
-                          +{industry.services.length - 3} more
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Case Studies Preview */}
-                  {industry.caseStudies.length > 0 && (
-                    <div className="flex items-center justify-between p-4 bg-zawaago-blue/5 rounded-lg mb-4">
-                      <div className="flex items-center space-x-2">
-                        <Users className="w-4 h-4 text-zawaago-blue" />
-                        <span className="text-sm font-medium">{industry.caseStudies.length} Case Studies</span>
-                      </div>
-                      <Button variant="outline" size="sm">
-                        View
-                      </Button>
+                <div
+                  className={`relative overflow-hidden border-b border-[var(--border)] fallback-media ${
+                    index === industries.length - 1 && industries.length % 2 === 1
+                      ? 'lg:col-span-5 lg:border-b-0 lg:border-r aspect-[16/10] lg:aspect-auto min-h-[240px]'
+                      : 'aspect-[16/9]'
+                  }`}
+                >
+                  {!failedImages[industry.id] ? (
+                    <Image
+                      src={industry.image}
+                      alt={industry.name}
+                      fill
+                      referrerPolicy="no-referrer"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                      onError={() =>
+                        setFailedImages((prev) => ({ ...prev, [industry.id]: true }))
+                      }
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <Building2 className="w-8 h-8 text-[var(--primary)]" />
                     </div>
                   )}
-
-                  <Button variant="outline" className="w-full group">
-                    Learn More
-                    <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Button>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+                  <div className="absolute bottom-3.5 left-5 font-mono-tabular text-xs font-medium text-white">
+                    {industry.benchmark}
+                  </div>
                 </div>
-              </Card>
+
+                <div
+                  className={`p-7 flex flex-col justify-between ${
+                    index === industries.length - 1 && industries.length % 2 === 1
+                      ? 'lg:col-span-7'
+                      : ''
+                  }`}
+                >
+                  <div>
+                    <h3 className="font-display text-2xl font-bold text-[var(--foreground)] mb-3">
+                      {industry.name}
+                    </h3>
+                    <p className="text-sm text-[var(--muted-foreground)] leading-relaxed mb-5">
+                      {industry.description}
+                    </p>
+
+                    <div className="text-xs text-[var(--foreground)]/85 pb-5 mb-5 border-b border-[var(--border)]">
+                      <span className="font-semibold text-[var(--foreground)] mr-2">
+                        Core Scope:
+                      </span>
+                      <span>{industry.services.join(' · ')}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    {industry.caseStudies[0] && (
+                      <Link href={`/case-studies/${industry.caseStudies[0]}`}>
+                        <Button variant="outline" size="sm" className="gap-1.5">
+                          View Case Study
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Button>
+                      </Link>
+                    )}
+                    <Link
+                      href={`/contact?service=${encodeURIComponent(industry.name)}`}
+                    >
+                      <Button variant="ghost" size="sm">
+                        Speak With Sector Lead
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
               </div>
-            </motion.div>
+            </article>
           ))}
         </div>
 
-        {/* Industry Stats */}
-        <motion.div
-          className="grid md:grid-cols-3 gap-8 mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          viewport={{ once: true }}
-        >
-          <Card className="p-8 text-center bg-gradient-to-br from-zawaago-blue/5 to-zawaago-purple/5 border-zawaago-blue/20">
-            <div className="text-3xl font-bold gradient-text mb-2">15+</div>
-            <div className="text-lg font-semibold mb-1">Industries Served</div>
-            <p className="text-sm text-muted-foreground">
-              Deep expertise across multiple sectors
-            </p>
-          </Card>
-
-          <Card className="p-8 text-center">
-            <div className="text-3xl font-bold gradient-text mb-2">50+</div>
-            <div className="text-lg font-semibold mb-1">Countries</div>
-            <p className="text-sm text-muted-foreground">
-              Global reach with local insights
-            </p>
-          </Card>
-
-          <Card className="p-8 text-center bg-gradient-to-br from-zawaago-blue/5 to-zawaago-purple/5 border-zawaago-blue/20">
-            <div className="text-3xl font-bold gradient-text mb-2">200+</div>
-            <div className="text-lg font-semibold mb-1">Industry Projects</div>
-            <p className="text-sm text-muted-foreground">
-              Proven track record of success
-            </p>
-          </Card>
-        </motion.div>
-
-        {/* Industry Insights */}
-        <motion.div
-          className="text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <Card className="p-8 max-w-2xl mx-auto bg-gradient-to-r from-zawaago-blue/5 to-zawaago-purple/5 border-zawaago-blue/20">
-            <h3 className="text-2xl font-bold mb-4">
-              Don't See Your Industry?
+        {/* Cross-Sector Mandate Banner */}
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h3 className="font-display text-xl font-bold text-[var(--foreground)] mb-1">
+              Operating in an adjacent or specialized sector?
             </h3>
-            <p className="text-muted-foreground mb-6">
-              We adapt our methodologies to serve businesses across all sectors. 
-              Our cross-industry expertise allows us to bring fresh perspectives to any challenge.
+            <p className="text-sm text-[var(--muted-foreground)] max-w-2xl">
+              Our cross-functional methodologies adapt across energy, logistics, media, and B2B industrial distribution.
             </p>
-            <Button variant="gradient" size="xl">
-              Discuss Your Industry
-              <ArrowRight className="ml-2 w-5 h-5" />
+          </div>
+          <Link href="/contact" className="shrink-0">
+            <Button variant="gradient" size="lg" className="gap-2">
+              Discuss Your Sector
+              <ArrowRight className="w-4 h-4" />
             </Button>
-          </Card>
-        </motion.div>
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -1,124 +1,82 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { Mail, Phone, Calendar, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { Calendar, Mail, Phone } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const CTA = () => {
-  return (
-    <section className="py-20 lg:py-32">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-zawaago-blue to-zawaago-purple p-1"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <div className="relative bg-background rounded-3xl p-8 lg:p-16">
-            {/* Background Pattern */}
-            <div className="absolute inset-0 bg-gradient-to-r from-zawaago-blue/5 to-zawaago-purple/5 rounded-3xl" />
-            
-            <div className="relative grid lg:grid-cols-2 gap-12 items-center">
-              {/* Content */}
-              <div>
-                <motion.h2
-                  className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.8, delay: 0.2 }}
-                  viewport={{ once: true }}
-                >
-                  Ready to Transform
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-zawaago-blue to-zawaago-purple">
-                    Your Business?
-                  </span>
-                </motion.h2>
-                
-                <motion.p
-                  className="text-lg text-muted-foreground mb-8"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.8, delay: 0.3 }}
-                  viewport={{ once: true }}
-                >
-                  Take the first step towards sustainable growth and operational excellence. Schedule your free consultation today.
-                </motion.p>
+  const commitments = [
+    { value: '30 Min', label: 'Diagnostic Call', note: 'Direct partner scoping' },
+    { value: '< 2 Hrs', label: 'Initial Response', note: 'Business day SLA' },
+    { value: '98%', label: 'Target Attainment', note: 'Audited client outcomes' },
+    { value: '4.9 / 5', label: 'Client Rating', note: 'Post-mandate review' },
+  ];
 
-                <motion.div
-                  className="flex flex-col sm:flex-row gap-4"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.8, delay: 0.4 }}
-                  viewport={{ once: true }}
-                >
-                  <Link href="/contact">
-                    <Button variant="gradient" size="xl" className="group">
-                      Schedule Consultation
-                      <Calendar className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                    </Button>
-                  </Link>
-                  <Button variant="outline" size="xl">
-                    <Mail className="mr-2 w-5 h-5" />
+  return (
+    <section className="py-20 lg:py-24 bg-[var(--background)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-[var(--border)] bg-[#0f172a] dark:bg-[#111827] text-white p-8 sm:p-12 lg:p-16">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-medium tracking-wide text-blue-400 mb-3">
+                Engage Zawaago Advisory
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance mb-4">
+                Turn strategic priorities into verified operational results.
+              </h2>
+              <p className="text-base text-slate-300 leading-relaxed max-w-xl mb-8">
+                Schedule a confidential 30-minute scoping session with a managing partner to review your operational bottlenecks, capital roadmap, or transformation timeline.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-3.5 mb-8">
+                <Link href="/contact">
+                  <Button variant="gradient" size="lg" className="w-full sm:w-auto gap-2">
+                    <Calendar className="w-4 h-4" />
+                    Schedule Discovery Call
+                  </Button>
+                </Link>
+                <a href="mailto:info@zawaago.com">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="w-full sm:w-auto gap-2 border-slate-700 text-slate-100 hover:bg-slate-800 hover:border-slate-600"
+                  >
+                    <Mail className="w-4 h-4" />
                     info@zawaago.com
                   </Button>
-                </motion.div>
-
-                {/* Contact Info */}
-                <motion.div
-                  className="mt-8 flex flex-wrap gap-6"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.8, delay: 0.5 }}
-                  viewport={{ once: true }}
-                >
-                  <div className="flex items-center space-x-2 text-muted-foreground">
-                    <Phone className="w-5 h-5 text-zawaago-blue" />
-                    <span>+91 85338 99999</span>
-                  </div>
-                  <div className="flex items-center space-x-2 text-muted-foreground">
-                    <Mail className="w-5 h-5 text-zawaago-blue" />
-                    <span>24/7 Support</span>
-                  </div>
-                </motion.div>
+                </a>
               </div>
 
-              {/* Visual Element */}
-              <motion.div
-                className="relative"
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-                viewport={{ once: true }}
-              >
-                <div className="bg-gradient-to-br from-zawaago-blue/10 to-zawaago-purple/10 rounded-2xl p-8">
-                  <div className="grid grid-cols-2 gap-6">
-                    {[
-                      { label: 'Free Consultation', value: '30 Min' },
-                      { label: 'Response Time', value: '< 2 Hours' },
-                      { label: 'Success Rate', value: '98%' },
-                      { label: 'Client Satisfaction', value: '4.9/5' }
-                    ].map((item, index) => (
-                      <motion.div
-                        key={index}
-                        className="text-center"
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.7 + index * 0.1 }}
-                        viewport={{ once: true }}
-                      >
-                        <div className="text-2xl font-bold gradient-text">{item.value}</div>
-                        <div className="text-sm text-muted-foreground">{item.label}</div>
-                      </motion.div>
-                    ))}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-300">
+                <a
+                  href="tel:+918533899999"
+                  className="inline-flex items-center gap-2 hover:text-white transition-colors font-mono-tabular"
+                >
+                  <Phone className="w-3.5 h-3.5 text-blue-400" />
+                  +91 85338 99999
+                </a>
+                <span aria-hidden="true">·</span>
+                <span>Advisory desks in Mumbai, Delhi NCR, Bangalore &amp; Hyderabad</span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+              {commitments.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-slate-800 bg-slate-900/70 p-5"
+                >
+                  <div className="font-mono-tabular text-2xl font-semibold text-white mb-1">
+                    {item.value}
                   </div>
+                  <div className="text-sm font-medium text-slate-200">{item.label}</div>
+                  <div className="text-xs text-slate-400 mt-1">{item.note}</div>
                 </div>
-              </motion.div>
+              ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -12,87 +12,84 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
-          
-          <div className="prose prose-lg max-w-none">
-            <p className="text-muted-foreground mb-8">
-              Last updated: January 30, 2025
+    <div className="min-h-screen bg-[var(--background)]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)] mb-3">
+          Privacy Policy
+        </h1>
+        <p className="text-xs font-mono-tabular text-[var(--muted-foreground)] mb-10 pb-6 border-b border-[var(--border)]">
+          Last updated: January 30, 2025
+        </p>
+
+        <div className="space-y-8 text-sm sm:text-base leading-relaxed text-[var(--muted-foreground)]">
+          <section>
+            <h2 className="font-display text-xl font-bold text-[var(--foreground)] mb-3">
+              Introduction
+            </h2>
+            <p>
+              Zawaago Consulting (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and engage our advisory services.
             </p>
+          </section>
 
-            <div className="space-y-8">
-              <section>
-                <h2 className="text-2xl font-bold mb-4">Introduction</h2>
-                <p className="text-muted-foreground">
-                  Zawaago Consulting ("we," "us," or "our") is committed to protecting your privacy. 
-                  This Privacy Policy explains how we collect, use, disclose, and safeguard your information 
-                  when you visit our website and use our services.
+          <section>
+            <h2 className="font-display text-xl font-bold text-[var(--foreground)] mb-3">
+              Information We Collect
+            </h2>
+            <div className="space-y-4">
+              <div>
+                <h3 className="font-display text-base font-semibold text-[var(--foreground)] mb-1">
+                  Personal Information
+                </h3>
+                <p>
+                  We collect business contact details such as name, work email address, telephone number, organization name, and mandate scope when you submit an inquiry or subscribe to our quarterly briefings.
                 </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4">Information We Collect</h2>
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-2">Personal Information</h3>
-                    <p className="text-muted-foreground">
-                      We may collect personal information such as name, email address, phone number, 
-                      company name, and job title when you contact us, subscribe to our newsletter, 
-                      or use our services.
-                    </p>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold mb-2">Usage Information</h3>
-                    <p className="text-muted-foreground">
-                      We collect information about how you interact with our website, including IP addresses, 
-                      browser type, pages visited, and time spent on our site.
-                    </p>
-                  </div>
-                </div>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4">How We Use Your Information</h2>
-                <ul className="list-disc pl-6 text-muted-foreground space-y-2">
-                  <li>To provide and maintain our services</li>
-                  <li>To respond to your inquiries and requests</li>
-                  <li>To send you marketing communications (with your consent)</li>
-                  <li>To improve our website and services</li>
-                  <li>To comply with legal obligations</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4">Data Protection</h2>
-                <p className="text-muted-foreground">
-                  We implement appropriate technical and organizational measures to protect your personal 
-                  information against unauthorized access, alteration, disclosure, or destruction.
+              </div>
+              <div>
+                <h3 className="font-display text-base font-semibold text-[var(--foreground)] mb-1">
+                  Usage Information
+                </h3>
+                <p>
+                  We collect technical telemetry such as browser type, device viewport, and page navigation patterns to maintain reliability and accessibility.
                 </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4">Your Rights</h2>
-                <p className="text-muted-foreground">
-                  You have the right to access, update, or delete your personal information. 
-                  Contact us at info@zawaago.com to exercise these rights.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4">Contact Us</h2>
-                <p className="text-muted-foreground">
-                  If you have questions about this Privacy Policy, please contact us at:
-                </p>
-                <div className="mt-4">
-                  <p>Email: info@zawaago.com</p>
-                  <p>Phone: +1 (234) 567-890</p>
-                  <p>Address: 123 Business Ave, Manhattan, NY 10001</p>
-                </div>
-              </section>
+              </div>
             </div>
-          </div>
+          </section>
+
+          <section>
+            <h2 className="font-display text-xl font-bold text-[var(--foreground)] mb-3">
+              How We Use Your Information
+            </h2>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>To evaluate and respond to consulting inquiries</li>
+              <li>To deliver executive briefings when requested</li>
+              <li>To improve site performance and content clarity</li>
+              <li>To comply with applicable legal and regulatory obligations</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="font-display text-xl font-bold text-[var(--foreground)] mb-3">
+              Data Protection &amp; Your Rights
+            </h2>
+            <p>
+              We apply strict organizational and technical controls to protect client and visitor records. To request access, correction, or deletion of your data, contact us at{' '}
+              <a href="mailto:info@zawaago.com" className="text-[var(--primary)] hover:underline">
+                info@zawaago.com
+              </a>
+              .
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-xl font-bold text-[var(--foreground)] mb-3">
+              Contact Us
+            </h2>
+            <div className="space-y-1">
+              <p>Email: info@zawaago.com</p>
+              <p>Telephone: +91 85338 99999</p>
+              <p>Regional Desk: 123 Business Park, Andheri East, Mumbai 400069</p>
+            </div>
+          </section>
         </div>
       </div>
     </div>

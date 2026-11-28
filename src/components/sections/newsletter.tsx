@@ -1,132 +1,98 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Card } from '@/components/ui/card';
+import { ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Mail, Send, CheckCircle } from 'lucide-react';
+import { validateEmail } from '@/lib/filters';
 
 const Newsletter = () => {
   const [email, setEmail] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubscribed(true);
-    setTimeout(() => setIsSubscribed(false), 3000);
+    const validationError = validateEmail(email);
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+    setError(null);
+    setSubscribedEmail(email.trim());
     setEmail('');
   };
 
   return (
-    <section className="py-20 lg:py-32">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          className="max-w-4xl mx-auto"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <Card className="relative overflow-hidden bg-gradient-to-br from-zawaago-blue/5 to-zawaago-purple/5 border-zawaago-blue/20">
-            {/* Background Pattern */}
-            <div className="absolute inset-0 bg-[url('/images/pattern.svg')] opacity-5" />
-            
-            <div className="relative p-8 lg:p-16 text-center">
-              <motion.div
-                className="w-20 h-20 bg-gradient-to-r from-zawaago-blue to-zawaago-purple rounded-3xl flex items-center justify-center mx-auto mb-8"
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                viewport={{ once: true }}
-              >
-                <Mail className="w-10 h-10 text-white" />
-              </motion.div>
+    <section
+      id="newsletter"
+      className="py-20 lg:py-24 bg-[var(--background)]"
+    >
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-8 sm:p-12">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium tracking-wide text-[var(--primary)] mb-3">
+              Quarterly Executive Memo
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] mb-3">
+              Receive partner field notes and benchmark research.
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed mb-8">
+              Published once per quarter. Zero promotional noise—strictly operational audits, capital allocation frameworks, and sector data.
+            </p>
 
-              <motion.h2
-                className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                viewport={{ once: true }}
+            {subscribedEmail ? (
+              <div
+                role="status"
+                className="rounded-xl border border-emerald-600/30 bg-emerald-500/10 p-5 flex items-start gap-3"
               >
-                Stay <span className="text-transparent bg-clip-text bg-gradient-to-r from-zawaago-blue to-zawaago-purple">Ahead</span> of the Curve
-              </motion.h2>
-
-              <motion.p
-                className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                viewport={{ once: true }}
-              >
-                Get exclusive insights, industry trends, and expert tips delivered straight to your inbox.
-              </motion.p>
-
-              <motion.form
-                onSubmit={handleSubmit}
-                className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto mb-6"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.5 }}
-                viewport={{ once: true }}
-              >
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  className="flex-1 px-6 py-3 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-zawaago-blue focus:border-transparent transition-all"
-                  required
-                />
-                <Button type="submit" variant="gradient" size="lg" className="px-8">
-                  {isSubscribed ? (
-                    <>
-                      <CheckCircle className="w-5 h-5 mr-2" />
-                      Subscribed!
-                    </>
-                  ) : (
-                    <>
-                      Subscribe
-                      <Send className="w-5 h-5 ml-2" />
-                    </>
-                  )}
-                </Button>
-              </motion.form>
-
-              <motion.p
-                className="text-sm text-muted-foreground"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-                viewport={{ once: true }}
-              >
-                Join 10,000+ professionals getting our weekly insights. No spam, unsubscribe anytime.
-              </motion.p>
-
-              {/* Benefits */}
-              <motion.div
-                className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.7 }}
-                viewport={{ once: true }}
-              >
-                {[
-                  'Expert Insights',
-                  'Industry Trends',
-                  'Actionable Tips'
-                ].map((benefit, index) => (
-                  <div key={index} className="text-center">
-                    <div className="w-12 h-12 bg-gradient-to-r from-zawaago-blue/10 to-zawaago-purple/10 rounded-xl flex items-center justify-center mx-auto mb-3">
-                      <CheckCircle className="w-6 h-6 text-zawaago-blue" />
-                    </div>
-                    <div className="font-medium">{benefit}</div>
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-sm font-semibold text-[var(--foreground)]">
+                    Subscription confirmed for {subscribedEmail}
                   </div>
-                ))}
-              </motion.div>
-            </div>
-          </Card>
-        </motion.div>
+                  <p className="text-xs text-[var(--muted-foreground)] mt-1">
+                    You will receive our next quarterly executive briefing directly in your inbox.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="space-y-3">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <label htmlFor="newsletter-email" className="sr-only">
+                    Work email address
+                  </label>
+                  <input
+                    id="newsletter-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    placeholder="name@company.com"
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? 'newsletter-error' : undefined}
+                    className="flex-1 h-12 px-4 rounded-lg border border-[var(--input)] bg-[var(--background)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)]"
+                  />
+                  <Button type="submit" variant="gradient" size="lg" className="gap-2">
+                    Subscribe
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </div>
+                {error && (
+                  <p
+                    id="newsletter-error"
+                    role="alert"
+                    className="text-xs text-[var(--destructive)] flex items-center gap-1.5"
+                  >
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span>{error}</span>
+                  </p>
+                )}
+              </form>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -2,158 +2,185 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Menu, X, Moon, Sun } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { Menu, X, Moon, Sun, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { navItems, socialLinks } from '@/data';
+import { navItems } from '@/data';
 import { useTheme } from 'next-themes';
+import { cn } from '@/lib/utils';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { theme, setTheme } = useTheme();
+  const pathname = usePathname();
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
 
   return (
-    <motion.header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-background/95 backdrop-blur-md border-b shadow-lg' 
-          : 'bg-transparent'
-      }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ type: "spring", stiffness: 300, damping: 30 }}
-    >
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+    <header className="fixed top-0 inset-x-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/92 backdrop-blur-md">
+      <nav
+        aria-label="Primary Navigation"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
+        <div className="flex items-center justify-between gap-8 h-16 lg:h-20">
+          {/* Zone 1: Brand Wordmark */}
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] rounded-md"
           >
-            <Link href="/" className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-gradient-to-r from-zawaago-blue to-zawaago-purple rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold text-xl">Z</span>
-              </div>
-              <span className="text-xl font-bold gradient-text">Zawaago</span>
-            </Link>
-          </motion.div>
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 28 28"
+              fill="none"
+              aria-hidden="true"
+              className="shrink-0"
+            >
+              <rect
+                width="28"
+                height="28"
+                rx="6"
+                className="fill-[var(--foreground)]"
+              />
+              <path
+                d="M8 9H20L10.5 19H20"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="square"
+                className="text-[var(--background)]"
+              />
+            </svg>
+            <span className="font-display text-lg font-bold tracking-tight text-[var(--foreground)] whitespace-nowrap shrink-0">
+              Zawaago
+            </span>
+          </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
-            {navItems.map((item, index) => (
-              <motion.div
-                key={item.name}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-              >
+          {/* Zone 2: 5 Concise Single-Line Navigation Links */}
+          <div className="hidden lg:flex items-center gap-8">
+            {navItems.map((item) => {
+              const isActive =
+                pathname === item.href ||
+                (item.href !== '/' && pathname?.startsWith(item.href));
+              return (
                 <Link
+                  key={item.name}
                   href={item.href}
-                  className="text-foreground hover:text-primary transition-colors duration-200 font-medium relative group"
+                  className={cn(
+                    'relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150',
+                    isActive
+                      ? 'text-[var(--foreground)]'
+                      : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+                  )}
                 >
                   {item.name}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                  <span
+                    className={cn(
+                      'absolute bottom-0 left-0 h-[1.5px] bg-[var(--primary)] transition-all duration-200',
+                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                    )}
+                  />
                 </Link>
-              </motion.div>
-            ))}
+              );
+            })}
           </div>
 
-          {/* Right side buttons */}
-          <div className="hidden lg:flex items-center space-x-4">
-            {/* Theme Toggle */}
-            <motion.button
+          {/* Zone 3: Primary Action + Theme Switch */}
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <button
+              type="button"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-2 rounded-lg hover:bg-accent transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
+              aria-label={
+                mounted && theme === 'dark'
+                  ? 'Switch to light theme'
+                  : 'Switch to dark theme'
+              }
+              className="w-10 h-10 rounded-lg border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer"
             >
-              {mounted && (theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />)}
-            </motion.button>
+              {mounted && theme === 'dark' ? (
+                <Sun className="w-4 h-4" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
+            </button>
 
-            {/* CTA Button */}
-            <Button variant="gradient" size="sm">
-              Get Started
-            </Button>
+            <Link href="/contact" className="shrink-0">
+              <Button variant="gradient" size="md" className="gap-1.5">
+                Schedule Call
+                <ArrowUpRight className="w-4 h-4" />
+              </Button>
+            </Link>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center space-x-2">
-            <motion.button
+          {/* Mobile Controls */}
+          <div className="lg:hidden flex items-center gap-2 shrink-0">
+            <button
+              type="button"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-2 rounded-lg hover:bg-accent transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
+              aria-label="Toggle color theme"
+              className="w-11 h-11 rounded-lg border border-[var(--border)] flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer"
             >
-              {mounted && (theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />)}
-            </motion.button>
-            <Button
-              variant="ghost"
-              size="sm"
+              {mounted && theme === 'dark' ? (
+                <Sun className="w-4 h-4" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
+            </button>
+            <button
+              type="button"
               onClick={toggleMenu}
-              className="p-2"
+              aria-expanded={isMenuOpen}
+              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="w-11 h-11 rounded-lg border border-[var(--border)] flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer"
             >
-              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </Button>
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Drawer */}
         {isMenuOpen && (
-          <motion.div
-            className="lg:hidden border-t bg-background/95 backdrop-blur-md"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="px-4 py-6 space-y-4">
-              {navItems.map((item, index) => (
-                <motion.div
+          <div className="lg:hidden border-t border-[var(--border)] py-4 space-y-1 bg-[var(--background)]">
+            {navItems.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
                   key={item.name}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
+                  href={item.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={cn(
+                    'flex items-center justify-between px-3 py-3 rounded-lg text-sm font-medium transition-colors',
+                    isActive
+                      ? 'bg-[var(--secondary)] text-[var(--foreground)]'
+                      : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)]/60'
+                  )}
                 >
-                  <Link
-                    href={item.href}
-                    className="block text-foreground hover:text-primary transition-colors duration-200 font-medium py-2"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                </motion.div>
-              ))}
-              
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.7 }}
+                  <span>{item.name}</span>
+                  <ArrowUpRight className="w-4 h-4 opacity-50" />
+                </Link>
+              );
+            })}
+            <div className="pt-3">
+              <Link
+                href="/contact"
+                onClick={() => setIsMenuOpen(false)}
+                className="block"
               >
-                <Button variant="gradient" className="w-full">
-                  Get Started
+                <Button variant="gradient" size="lg" className="w-full gap-2">
+                  Schedule Discovery Call
+                  <ArrowUpRight className="w-4 h-4" />
                 </Button>
-              </motion.div>
+              </Link>
             </div>
-          </motion.div>
+          </div>
         )}
       </nav>
-    </motion.header>
+    </header>
   );
 };
 

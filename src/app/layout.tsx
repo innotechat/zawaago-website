@@ -1,30 +1,41 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const manrope = Manrope({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "Zawaago - Strategic Business Consulting",
-  description: "Transform your business with innovative strategies, operational excellence, and digital transformation. Zawaago Consulting partners with businesses across industries to drive sustainable growth.",
-  keywords: "business consulting, strategic planning, operational excellence, digital transformation, management consulting",
+  title: "Zawaago Consulting | Strategic & Operational Advisory",
+  description:
+    "Partnering with executive teams to architect operational rigor, scale technology platforms, and deliver measurable commercial growth across global markets.",
+  keywords:
+    "business consulting, strategic planning, operational excellence, digital transformation, management advisory",
   authors: [{ name: "Zawaago Consulting" }],
   creator: "Zawaago Consulting",
   publisher: "Zawaago Consulting",
   openGraph: {
-    title: "Zawaago - Strategic Business Consulting",
-    description: "Transform your business with innovative strategies and operational excellence.",
+    title: "Zawaago Consulting | Strategic & Operational Advisory",
+    description:
+      "Partnering with executive teams to architect operational rigor, scale technology platforms, and deliver measurable commercial growth.",
     url: "https://zawaago.com",
     siteName: "Zawaago Consulting",
     locale: "en_US",
@@ -32,8 +43,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zawaago - Strategic Business Consulting",
-    description: "Transform your business with innovative strategies and operational excellence.",
+    title: "Zawaago Consulting | Strategic & Operational Advisory",
+    description:
+      "Strategic planning, operational excellence, and digital architecture for high-growth enterprises.",
   },
 };
 
@@ -45,19 +57,17 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${plusJakartaSans.variable} ${manrope.variable} ${jetbrainsMono.variable} antialiased min-h-screen bg-[var(--background)] text-[var(--foreground)]`}
       >
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
-          enableSystem
+          enableSystem={false}
           disableTransitionOnChange
         >
           <div className="min-h-screen flex flex-col">
             <Header />
-            <main className="flex-1">
-              {children}
-            </main>
+            <main className="flex-1 pt-16 lg:pt-20">{children}</main>
             <Footer />
           </div>
         </ThemeProvider>

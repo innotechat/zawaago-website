@@ -1,84 +1,75 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Card } from '@/components/ui/card';
 
 const AboutStory = () => {
   const timeline = [
     {
       year: '2015',
-      title: 'The Beginning',
-      description: 'Founded with a vision to democratize strategic consulting for growing businesses.'
+      title: 'Firm Founding',
+      description:
+        'Established to bring senior partner-level strategy and unit-economics discipline directly to high-growth mid-market companies.',
     },
     {
       year: '2018',
-      title: 'Expansion',
-      description: 'Opened our second office and expanded our team to 20 consultants.'
+      title: 'Multi-Hub Expansion',
+      description:
+        'Opened dedicated operations and supply-chain advisory desks across Mumbai, Delhi NCR, and Bangalore.',
     },
     {
       year: '2020',
-      title: 'Digital Transformation',
-      description: 'Launched our digital transformation practice and helped 100+ businesses pivot online.'
+      title: 'Digital Architecture Practice',
+      description:
+        'Launched enterprise cloud and omnichannel transformation teams, guiding 100+ organizations through rapid commerce shifts.',
     },
     {
       year: '2023',
-      title: 'Global Reach',
-      description: 'Expanded to 50+ countries and became a recognized leader in business consulting.'
+      title: 'Cross-Border Scale',
+      description:
+        'Expanded delivery across 50+ countries, supporting post-merger integrations and multi-plant Industry 4.0 rollouts.',
     },
     {
       year: '2025',
-      title: 'Innovation Hub',
-      description: 'Launched AI-powered consulting tools and expanded our service offerings.'
-    }
+      title: 'Applied AI & Decision Systems',
+      description:
+        'Integrated governed enterprise data pipelines and decision automation into core operational turnarounds.',
+    },
   ];
 
   return (
-    <section className="py-20 lg:py-32 bg-secondary/20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-zawaago-blue to-zawaago-purple">Journey</span>
-          </h2>
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
-            From a small startup to a global consulting powerhouse, our journey has been driven by one mission: helping businesses succeed.
+    <section className="py-20 lg:py-28 border-b border-[var(--border)] bg-[var(--secondary)]/40">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-14">
+          <p className="text-xs font-medium tracking-wide text-[var(--primary)] mb-3">
+            Ten-Year Progression
           </p>
-        </motion.div>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)] text-balance mb-4">
+            A decade of building operational leverage.
+          </h2>
+          <p className="text-base text-[var(--muted-foreground)] leading-relaxed">
+            Our practice evolved alongside the complexity of our clients—moving from advisory blueprints to full-cycle execution.
+          </p>
+        </div>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="relative">
-            {/* Timeline Line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-gradient-to-b from-zawaago-blue to-zawaago-purple h-full" />
-
-            {timeline.map((item, index) => (
-              <motion.div
-                key={index}
-                className={`relative flex items-center mb-12 ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                {/* Timeline Dot */}
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gradient-to-r from-zawaago-blue to-zawaago-purple rounded-full border-4 border-background z-10" />
-
-                {/* Content */}
-                <div className={`w-5/12 ${index % 2 === 0 ? 'text-right pr-8' : 'text-left pl-8'}`}>
-                  <Card className="p-6">
-                    <div className="text-sm font-bold gradient-text mb-2">{item.year}</div>
-                    <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                    <p className="text-muted-foreground">{item.description}</p>
-                  </Card>
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-5">
+          {timeline.map((item) => (
+            <div
+              key={item.year}
+              className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 flex flex-col justify-between"
+            >
+              <div>
+                <div className="font-mono-tabular text-sm font-semibold text-[var(--primary)] pb-3 mb-4 border-b border-[var(--border)]">
+                  {item.year}
                 </div>
-              </motion.div>
-            ))}
-          </div>
+                <h3 className="font-display text-base font-bold text-[var(--foreground)] mb-2.5">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

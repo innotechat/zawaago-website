@@ -1,97 +1,87 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
+import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowRight, Users } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const AboutHero = () => {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-purple/5" />
-      <div className="absolute inset-0 bg-[url('/images/pattern.svg')] opacity-5" />
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-zawaago-blue/10 to-zawaago-purple/10 border border-zawaago-blue/20 rounded-full mb-6"
-          >
-            <span className="text-sm font-medium text-zawaago-blue">Our Story</span>
-          </motion.div>
-          
-          <motion.h1
-            className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold mb-6 leading-tight"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            Transforming
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-zawaago-blue to-zawaago-purple">
-              Businesses Since 2015
-            </span>
-          </motion.h1>
-          
-          <motion.p
-            className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
-            We're a team of passionate consultants dedicated to helping businesses achieve extraordinary results through strategic excellence and operational innovation.
-          </motion.p>
-          
-          <motion.div
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <Link href="/contact">
-              <Button variant="gradient" size="xl">
-                Meet Our Team
-              </Button>
-            </Link>
-            <Link href="/case-studies">
-              <Button variant="outline" size="xl">
-                View Our Work
-              </Button>
-            </Link>
-          </motion.div>
+  const [imgError, setImgError] = useState(false);
 
-          {/* Stats */}
-          <motion.div
-            className="grid grid-cols-2 lg:grid-cols-4 gap-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-          >
-            {[
-              { value: "10+", label: "Years Experience" },
-              { value: "500+", label: "Happy Clients" },
-              { value: "98%", label: "Success Rate" },
-              { value: "50+", label: "Team Members" }
-            ].map((stat, index) => (
-              <motion.div
-                key={index}
-                className="text-center"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
-              >
-                <div className="text-3xl font-bold gradient-text mb-1">{stat.value}</div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
-              </motion.div>
-            ))}
-          </motion.div>
+  const stats = [
+    { value: '2015', label: 'Founded' },
+    { value: '500+', label: 'Client Mandates' },
+    { value: '98%', label: 'Target Attainment' },
+    { value: '50+', label: 'Countries Served' },
+  ];
+
+  return (
+    <section className="border-b border-[var(--border)] editorial-grid-bg py-16 lg:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch mb-14">
+          <div className="lg:col-span-6 flex flex-col justify-between">
+            <div>
+              <p className="text-xs font-medium tracking-wide text-[var(--primary)] mb-3">
+                About Zawaago Consulting
+              </p>
+              <h1 className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-bold tracking-tight leading-[1.08] text-[var(--foreground)] text-balance mb-5">
+                Independent advisory anchored in operational truth.
+              </h1>
+              <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed max-w-xl mb-8">
+                Founded in 2015, Zawaago unites former strategy principals, industrial engineers, and enterprise software architects to help boards and executives build durable competitive advantages.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3.5">
+                <a href="#team">
+                  <Button variant="gradient" size="lg" className="w-full sm:w-auto gap-2">
+                    Meet Managing Partners
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </a>
+                <Link href="/case-studies">
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto">
+                    Review Track Record
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="relative h-72 sm:h-88 lg:h-full min-h-[320px] rounded-xl overflow-hidden border border-[var(--border)] fallback-media">
+              {!imgError ? (
+                <Image
+                  src="/images/editorial/about-leadership-studio.jpg"
+                  alt="Zawaago managing partners reviewing strategic blueprints"
+                  fill
+                  priority
+                  referrerPolicy="no-referrer"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                  onError={() => setImgError(true)}
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <Users className="w-10 h-10 text-[var(--primary)]" />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-8 border-t border-[var(--border)] grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <div className="font-mono-tabular text-2xl sm:text-3xl font-bold text-[var(--foreground)]">
+                {stat.value}
+              </div>
+              <div className="text-xs text-[var(--muted-foreground)] mt-1">
+                {stat.label}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
-
-      {/* Gradient Overlay at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 };

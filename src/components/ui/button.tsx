@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -10,49 +9,49 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = 'default', size = 'md', is3D = true, children, ...props }, ref) => {
-    const baseClasses = "inline-flex items-center justify-center rounded-xl font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
-    
+  ({ className, variant = 'default', size = 'md', is3D = false, children, type = 'button', ...props }, ref) => {
+    const baseClasses =
+      'inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap shrink-0 transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer';
+
     const variants = {
-      default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg hover:shadow-xl",
-      secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-      outline: "border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground",
-      ghost: "hover:bg-accent hover:text-accent-foreground",
-      gradient: "bg-gradient-to-r from-zawaago-blue to-zawaago-purple text-white hover:from-zawaago-blue/90 hover:to-zawaago-purple/90 shadow-lg hover:shadow-xl"
+      default:
+        'bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 active:scale-[0.98]',
+      secondary:
+        'bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)]',
+      outline:
+        'border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:bg-[var(--secondary)] hover:border-[var(--foreground)]/30',
+      ghost:
+        'bg-transparent text-[var(--foreground)] hover:bg-[var(--secondary)]',
+      gradient:
+        'bg-[var(--primary)] text-white hover:bg-[#1e40af] dark:hover:bg-[#2563eb] shadow-sm active:scale-[0.98]',
     };
-    
+
     const sizes = {
-      sm: "h-9 px-4 text-sm",
-      md: "h-12 px-6 text-base",
-      lg: "h-14 px-8 text-lg",
-      xl: "h-16 px-10 text-xl"
+      sm: 'h-9 px-4 text-xs tracking-wide',
+      md: 'h-10 px-5 text-sm',
+      lg: 'h-12 px-6 text-sm font-semibold',
+      xl: 'h-12 px-7 text-sm font-semibold',
     };
-    
-    const motionProps = is3D ? {
-      whileHover: { y: -2, scale: 1.02 },
-      whileTap: { y: 0, scale: 0.98 },
-      transition: { type: "spring", stiffness: 400, damping: 17 }
-    } : {};
-    
+
     return (
-      <motion.button
+      <button
+        ref={ref}
+        type={type}
         className={cn(
           baseClasses,
           variants[variant],
           sizes[size],
-          is3D && "button-3d transform-gpu",
+          is3D && 'hover:-translate-y-0.5',
           className
         )}
-        ref={ref}
-        {...motionProps}
-        {...(props as any)}
+        {...props}
       >
         {children}
-      </motion.button>
+      </button>
     );
   }
 );
 
-Button.displayName = "Button";
+Button.displayName = 'Button';
 
 export { Button };

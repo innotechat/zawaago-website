@@ -1,157 +1,114 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Card } from '@/components/ui/card';
-import { TrendingUp, Users, DollarSign, Award, Clock, Target } from 'lucide-react';
+import { caseStudies } from '@/data';
 
 const Results = () => {
   const metrics = [
     {
-      icon: <DollarSign className="w-8 h-8" />,
-      value: "$50M+",
-      label: "Revenue Generated",
-      description: "Total revenue increase across all client projects"
+      value: '$50M+',
+      label: 'Client Revenue & Capital Impact',
+      description: 'Audited commercial expansion and working capital unlocked.',
     },
     {
-      icon: <Users className="w-8 h-8" />,
-      value: "500+",
-      label: "Happy Clients",
-      description: "Businesses transformed worldwide"
+      value: '500+',
+      label: 'Global Mandates Delivered',
+      description: 'Cross-border programs across Americas, EMEA, and APAC.',
     },
     {
-      icon: <TrendingUp className="w-8 h-8" />,
-      value: "300%",
-      label: "Average ROI",
-      description: "Return on investment for our clients"
+      value: '300%',
+      label: 'Top-Quartile Growth ROI',
+      description: 'Measured within 18 months of engagement launch.',
     },
     {
-      icon: <Award className="w-8 h-8" />,
-      value: "25",
-      label: "Industry Awards",
-      description: "Recognition for our work"
+      value: '25',
+      label: 'Industry Recognitions',
+      description: 'Operational and digital excellence citations.',
     },
     {
-      icon: <Clock className="w-8 h-8" />,
-      value: "50%",
-      label: "Time Savings",
-      description: "Average reduction in process time"
+      value: '50%',
+      label: 'Median Cycle-Time Reduction',
+      description: 'Across automated intake, fulfillment, and treasury workflows.',
     },
     {
-      icon: <Target className="w-8 h-8" />,
-      value: "98%",
-      label: "Success Rate",
-      description: "Projects achieving target outcomes"
-    }
+      value: '98%',
+      label: 'Target Attainment Rate',
+      description: 'Engagements meeting or exceeding board-approved KPIs.',
+    },
   ];
 
-  const testimonials = [
-    {
-      quote: "Zawaago transformed our entire operational framework. We've seen a 45% increase in efficiency and couldn't be happier.",
-      author: "Sarah Johnson",
-      role: "CEO, Tech Innovate",
-      result: "+45% Efficiency"
-    },
-    {
-      quote: "Their strategic insights helped us enter 3 new markets within 6 months. Absolutely game-changing partnership.",
-      author: "Michael Chen",
-      role: "Founder, Global Retail",
-      result: "+300% Revenue"
-    },
-    {
-      quote: "The digital transformation project exceeded all expectations. Our customer satisfaction scores have never been higher.",
-      author: "Emily Rodriguez",
-      role: "CTO, Financial Services Inc",
-      result: "+92% Satisfaction"
-    }
-  ];
+  const testimonials = caseStudies
+    .filter((study) => study.testimonial)
+    .slice(0, 3);
 
   return (
-    <section className="py-20 lg:py-32">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Proven <span className="text-transparent bg-clip-text bg-gradient-to-r from-zawaago-blue to-zawaago-purple">Results</span>
-          </h2>
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Numbers don't lie. See the measurable impact we've made for businesses across industries.
+    <section className="py-20 lg:py-28 bg-[var(--background)] border-b border-[var(--border)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-14">
+          <p className="text-xs font-medium tracking-wide text-[var(--primary)] mb-3">
+            Audited Impact
           </p>
-        </motion.div>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)] text-balance mb-4">
+            Verified numbers and executive references.
+          </h2>
+          <p className="text-base text-[var(--muted-foreground)] leading-relaxed">
+            Every engagement is measured against an explicit baseline agreed upon before implementation begins.
+          </p>
+        </div>
 
-        {/* Metrics Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-          {metrics.map((metric, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              viewport={{ once: true }}
+        {/* 6-Cell Benchmark Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+          {metrics.map((metric) => (
+            <div
+              key={metric.label}
+              className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-7"
             >
-              <Card className="p-8 text-center group hover:shadow-2xl transition-all duration-300">
-                <div className="w-16 h-16 bg-gradient-to-r from-zawaago-blue/10 to-zawaago-purple/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
-                  <div className="text-zawaago-blue">{metric.icon}</div>
-                </div>
-                <div className="text-3xl font-bold gradient-text mb-2">{metric.value}</div>
-                <div className="text-lg font-semibold mb-2">{metric.label}</div>
-                <p className="text-sm text-muted-foreground">{metric.description}</p>
-              </Card>
-            </motion.div>
+              <div className="font-mono-tabular text-3xl font-bold text-[var(--foreground)] mb-2">
+                {metric.value}
+              </div>
+              <div className="font-display text-base font-semibold text-[var(--foreground)] mb-1.5">
+                {metric.label}
+              </div>
+              <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                {metric.description}
+              </p>
+            </div>
           ))}
         </div>
 
-        {/* Testimonials */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <h3 className="text-2xl sm:text-3xl font-bold mb-4">
-            What Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-zawaago-blue to-zawaago-purple">Clients Say</span>
+        {/* Attributable Executive References */}
+        <div className="mb-10">
+          <h3 className="font-display text-2xl font-bold text-[var(--foreground)] mb-2">
+            Client Leadership Perspectives
           </h3>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Real feedback from real clients who have achieved extraordinary results.
+          <p className="text-sm text-[var(--muted-foreground)]">
+            Direct commentary from operating executives on post-engagement performance.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.7 + index * 0.1 }}
-              viewport={{ once: true }}
+        <div className="grid md:grid-cols-3 gap-6">
+          {testimonials.map((study) => (
+            <blockquote
+              key={study.id}
+              className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-7 flex flex-col justify-between"
             >
-              <Card className="p-8 relative group hover:shadow-2xl transition-all duration-300">
-                <div className="absolute -top-4 left-8 w-8 h-8 bg-gradient-to-r from-zawaago-blue to-zawaago-purple rounded-full flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">"</span>
-                </div>
-                
-                <blockquote className="text-muted-foreground mb-6 italic leading-relaxed pt-4">
-                  "{testimonial.quote}"
-                </blockquote>
-                
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-semibold">{testimonial.author}</div>
-                    <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+              <p className="text-sm text-[var(--foreground)]/90 leading-relaxed mb-6">
+                &ldquo;{study.testimonial?.quote}&rdquo;
+              </p>
+              <footer className="pt-4 border-t border-[var(--border)] flex items-end justify-between gap-4">
+                <div>
+                  <div className="text-sm font-semibold text-[var(--foreground)]">
+                    {study.testimonial?.author}
                   </div>
-                  <div className="text-right">
-                    <div className="text-lg font-bold gradient-text">{testimonial.result}</div>
-                    <div className="text-xs text-muted-foreground">Achievement</div>
+                  <div className="text-xs text-[var(--muted-foreground)]">
+                    {study.testimonial?.role}
                   </div>
                 </div>
-              </Card>
-            </motion.div>
+                <div className="font-mono-tabular text-xs font-semibold text-[var(--primary)] shrink-0">
+                  {study.metrics.revenue}
+                </div>
+              </footer>
+            </blockquote>
           ))}
         </div>
       </div>

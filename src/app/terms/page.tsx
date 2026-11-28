@@ -12,81 +12,55 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold mb-8">Terms of Service</h1>
-          
-          <div className="prose prose-lg max-w-none">
-            <p className="text-muted-foreground mb-8">
-              Last updated: January 30, 2025
+    <div className="min-h-screen bg-[var(--background)]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)] mb-3">
+          Terms of Service
+        </h1>
+        <p className="text-xs font-mono-tabular text-[var(--muted-foreground)] mb-10 pb-6 border-b border-[var(--border)]">
+          Last updated: January 30, 2025
+        </p>
+
+        <div className="space-y-8 text-sm sm:text-base leading-relaxed text-[var(--muted-foreground)]">
+          <section>
+            <h2 className="font-display text-xl font-bold text-[var(--foreground)] mb-3">
+              Agreement to Terms
+            </h2>
+            <p>
+              By accessing and using this website, you accept and agree to be bound by the terms and provisions of this agreement.
             </p>
+          </section>
 
-            <div className="space-y-8">
-              <section>
-                <h2 className="text-2xl font-bold mb-4">Agreement to Terms</h2>
-                <p className="text-muted-foreground">
-                  By accessing and using this website, you accept and agree to be bound by the terms 
-                  and provision of this agreement.
-                </p>
-              </section>
+          <section>
+            <h2 className="font-display text-xl font-bold text-[var(--foreground)] mb-3">
+              Use License
+            </h2>
+            <p>
+              Permission is granted to view and download materials on Zawaago Consulting&apos;s website strictly for internal evaluation and non-commercial reference. This constitutes a limited license, not a transfer of intellectual property title.
+            </p>
+          </section>
 
-              <section>
-                <h2 className="text-2xl font-bold mb-4">Use License</h2>
-                <p className="text-muted-foreground">
-                  Permission is granted to temporarily download one copy of the materials on Zawaago 
-                  Consulting's website for personal, non-commercial transitory viewing only. This is the 
-                  grant of a license, not a transfer of title.
-                </p>
-              </section>
+          <section>
+            <h2 className="font-display text-xl font-bold text-[var(--foreground)] mb-3">
+              Disclaimer &amp; Limitations
+            </h2>
+            <p>
+              Materials published on this website are provided on an &ldquo;as is&rdquo; basis for general executive reference and do not constitute formal legal, tax, or investment advice prior to executing an engagement letter.
+            </p>
+          </section>
 
-              <section>
-                <h2 className="text-2xl font-bold mb-4">Disclaimer</h2>
-                <p className="text-muted-foreground">
-                  The materials on Zawaago Consulting's website are provided on an 'as is' basis. 
-                  Zawaago Consulting makes no warranties, expressed or implied, and hereby disclaims and 
-                  negates all other warranties including without limitation, implied warranties or 
-                  conditions of merchantability, fitness for a particular purpose, or non-infringement 
-                  of intellectual property or other violation of rights.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4">Limitations</h2>
-                <p className="text-muted-foreground">
-                  In no event shall Zawaago Consulting or its suppliers be liable for any damages 
-                  (including, without limitation, damages for loss of data or profit, or due to 
-                  business interruption) arising out of the use or inability to use the materials 
-                  on Zawaago Consulting's website.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4">Revisions and Errata</h2>
-                <p className="text-muted-foreground">
-                  The materials appearing on Zawaago Consulting's website could include technical, 
-                  typographical, or photographic errors. Zawaago Consulting does not warrant that 
-                  any of the materials on its website are accurate, complete, or current.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4">Governing Law</h2>
-                <p className="text-muted-foreground">
-                  These terms and conditions are governed by and construed in accordance with the 
-                  laws of New York, United States and you irrevocably submit to the exclusive 
-                  jurisdiction of the courts in that State or location.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold mb-4">Contact Information</h2>
-                <p className="text-muted-foreground">
-                  Questions about the Terms of Service should be sent to info@zawaago.com.
-                </p>
-              </section>
-            </div>
-          </div>
+          <section>
+            <h2 className="font-display text-xl font-bold text-[var(--foreground)] mb-3">
+              Contact Information
+            </h2>
+            <p>
+              Questions regarding these Terms of Service may be directed to{' '}
+              <a href="mailto:info@zawaago.com" className="text-[var(--primary)] hover:underline">
+                info@zawaago.com
+              </a>
+              .
+            </p>
+          </section>
         </div>
       </div>
     </div>

@@ -1,71 +1,75 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Card } from '@/components/ui/card';
-import { Target, Users, Award, Zap, Globe, Heart } from 'lucide-react';
 
 const Values = () => {
   const values = [
     {
-      icon: <Target className="w-8 h-8" />,
-      title: 'Excellence',
-      description: 'We strive for excellence in everything we do, delivering results that exceed expectations.'
+      code: '01',
+      title: 'Empirical Rigor',
+      description:
+        'Every recommendation is grounded in primary customer economics, operational telemetry, and verifiable financial models.',
     },
     {
-      icon: <Users className="w-8 h-8" />,
-      title: 'Partnership',
-      description: 'We work alongside our clients as true partners, invested in their success as much as they are.'
+      code: '02',
+      title: 'Principal Ownership',
+      description:
+        'Senior partners remain directly accountable from initial diagnostic through final board handover—never handed off to junior teams.',
     },
     {
-      icon: <Award className="w-8 h-8" />,
-      title: 'Integrity',
-      description: 'We operate with complete transparency and honesty, building trust through our actions.'
+      code: '03',
+      title: 'Intellectual Honesty',
+      description:
+        'We surface uncomfortable trade-offs early and measure success strictly by income-statement outcomes, not slide volume.',
     },
     {
-      icon: <Zap className="w-8 h-8" />,
-      title: 'Innovation',
-      description: 'We embrace cutting-edge solutions and creative thinking to solve complex challenges.'
+      code: '04',
+      title: 'Pragmatic Modernization',
+      description:
+        'We deploy proven cloud, automation, and AI systems only where unit economics and team adoption justify the capital.',
     },
     {
-      icon: <Globe className="w-8 h-8" />,
-      title: 'Global Perspective',
-      description: 'We bring worldwide experience and insights to every client engagement.'
+      code: '05',
+      title: 'Cross-Border Perspective',
+      description:
+        'Lessons drawn from 50+ global markets inform local execution across manufacturing, SaaS, retail, and financial services.',
     },
     {
-      icon: <Heart className="w-8 h-8" />,
-      title: 'Passion',
-      description: 'We are passionate about helping businesses achieve their full potential.'
-    }
+      code: '06',
+      title: 'Capability Transfer',
+      description:
+        'We leave client leadership teams stronger, self-sufficient, and equipped with repeatable operating cadences.',
+    },
   ];
 
   return (
-    <section className="py-20 lg:py-32">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-zawaago-blue to-zawaago-purple">Values</span>
-          </h2>
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
-            These core values guide everything we do and define who we are as a company.
+    <section className="py-20 lg:py-28 border-b border-[var(--border)] bg-[var(--background)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-14">
+          <p className="text-xs font-medium tracking-wide text-[var(--primary)] mb-3">
+            Operating Principles
           </p>
-        </motion.div>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)] text-balance mb-4">
+            Standards that govern every client mandate.
+          </h2>
+        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {values.map((value, index) => (
-            <Card key={index} delay={index * 0.1} className="p-8 text-center group">
-              <div className="w-16 h-16 bg-gradient-to-r from-zawaago-blue/10 to-zawaago-purple/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                <div className="text-zawaago-blue">{value.icon}</div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {values.map((value) => (
+            <div
+              key={value.code}
+              className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-7"
+            >
+              <div className="font-mono-tabular text-xs font-semibold text-[var(--primary)] mb-3">
+                {value.code}
               </div>
-              <h3 className="text-2xl font-bold mb-4">{value.title}</h3>
-              <p className="text-muted-foreground">{value.description}</p>
-            </Card>
+              <h3 className="font-display text-xl font-bold text-[var(--foreground)] mb-2.5">
+                {value.title}
+              </h3>
+              <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                {value.description}
+              </p>
+            </div>
           ))}
         </div>
       </div>
